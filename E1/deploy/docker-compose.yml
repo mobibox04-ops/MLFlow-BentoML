@@ -1,0 +1,15 @@
+services:
+  bentoml:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile.bentoml
+    container_name: e1-aiaas
+    ports:
+      - "3015:3000"
+    env_file:
+      - ./env/bentoml.env
+    environment:
+      - MLFLOW_TRACKING_URI=http://host.docker.internal:5000
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    restart: unless-stopped

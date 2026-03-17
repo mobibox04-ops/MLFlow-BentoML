@@ -1,0 +1,60 @@
+services:
+  mlflow:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile.mlflow
+    container_name: amazing6g-mlflow
+    ports:
+      - "5000:5000"
+    env_file:
+      - ./env/mlflow.env
+    volumes:
+      - ../state/mlflow:/mlflow
+    command: >
+      /bin/sh -lc "python /opt/mlflow/bootstrap_mlflow.py &&
+      mlflow db upgrade sqlite:////mlflow/mlflow.db &&
+      exec mlflow server
+      --host 0.0.0.0
+      --port 5000
+      --backend-store-uri sqlite:////mlflow/mlflow.db
+      --default-artifact-root mlflow-artifacts:/
+      --serve-artifacts
+      --artifacts-destination /mlflow/artifacts
+      --allowed-hosts '*'
+      --cors-allowed-origins '*'"
+    restart: unless-stopped
+
+  prometheus:
+    image: prom/prometheus:latest
+    container_name: amazing6g-prometheus
+    ports:
+      - "9090:9090"
+    volumes:
+      - ./prometheus.yml:/etc/prometheus/prometheus.yml:ro
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    restart: unless-stopped
+
+  cadvisor:
+    image: gcr.io/cadvisor/cadvisor:latest
+    container_name: amazing6g-cadvisor
+    privileged: true
+    ports:
+      - "8081:8080"
+    volumes:
+      - /:/rootfs:ro
+      - /var/run:/var/run:ro
+      - /sys:/sys:ro
+      - /var/lib/docker:/var/lib/docker:ro
+      - /dev/disk:/dev/disk:ro
+    restart: unless-stopped
+
+  grafana:
+    image: grafana/grafana:latest
+    container_name: amazing6g-grafana
+    ports:
+      - "3001:3000"
+    volumes:
+      - ./grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./grafana/dashboards:/var/lib/grafana/dashboards:ro
+    restart: unless-stopped

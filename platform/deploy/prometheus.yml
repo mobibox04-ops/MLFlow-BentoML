@@ -1,0 +1,44 @@
+global:
+  scrape_interval: 5s
+  evaluation_interval: 15s
+
+scrape_configs:
+  - job_name: prometheus
+    static_configs:
+      - targets: ["localhost:9090"]
+
+  - job_name: bentoml_5m
+    metrics_path: "/metrics"
+    static_configs:
+      - targets: ["host.docker.internal:3005"]
+        labels:
+          horizon: "5m"
+          usecase: "E3"
+
+  - job_name: bentoml_10m
+    metrics_path: "/metrics"
+    static_configs:
+      - targets: ["host.docker.internal:3010"]
+        labels:
+          horizon: "10m"
+          usecase: "E3"
+
+  - job_name: bentoml_60m
+    metrics_path: "/metrics"
+    static_configs:
+      - targets: ["host.docker.internal:3060"]
+        labels:
+          horizon: "60m"
+          usecase: "E3"
+
+  - job_name: bentoml_e1
+    metrics_path: "/metrics"
+    static_configs:
+      - targets: ["host.docker.internal:3015"]
+        labels:
+          usecase: "E1"
+
+  - job_name: cadvisor
+    metrics_path: "/metrics"
+    static_configs:
+      - targets: ["cadvisor:8080"]

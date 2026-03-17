@@ -1,0 +1,51 @@
+services:
+  bentoml_5m:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile.bentoml
+    container_name: e3-aiaas-5m
+    ports:
+      - "3005:3000"
+    env_file:
+      - ./env/bentoml.env
+    environment:
+      - MLFLOW_TRACKING_URI=http://host.docker.internal:5000
+      - BENTO_HORIZONS=5m
+      - MODEL_URI_5M=models:/E3_GSY8B_e_kwh_5m_h005m_winner@prod
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    restart: unless-stopped
+
+  bentoml_10m:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile.bentoml
+    container_name: e3-aiaas-10m
+    ports:
+      - "3010:3000"
+    env_file:
+      - ./env/bentoml.env
+    environment:
+      - MLFLOW_TRACKING_URI=http://host.docker.internal:5000
+      - BENTO_HORIZONS=10m
+      - MODEL_URI_10M=models:/E3_GSY8B_e_kwh_5m_h010m_winner@prod
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    restart: unless-stopped
+
+  bentoml_60m:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile.bentoml
+    container_name: e3-aiaas-60m
+    ports:
+      - "3060:3000"
+    env_file:
+      - ./env/bentoml.env
+    environment:
+      - MLFLOW_TRACKING_URI=http://host.docker.internal:5000
+      - BENTO_HORIZONS=60m
+      - MODEL_URI_60M=models:/E3_GSY8B_e_kwh_5m_h060m_winner@staging
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    restart: unless-stopped

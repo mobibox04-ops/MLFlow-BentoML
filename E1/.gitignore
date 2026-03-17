@@ -1,0 +1,26 @@
+# Python cache/bytecode
+__pycache__/
+*.py[cod]
+
+# Virtual environments
+.venv/
+venv/
+venv_*/
+
+# Runtime logs and temp
+logs/
+*.log
+
+# Local generated data
+data/predicitions/
+
+# MLflow local tracking/artifacts
+mlflow/
+
+# Local DBs
+*.db
+
+# OS/editor noise
+.DS_Store
+.vscode/
+.idea/

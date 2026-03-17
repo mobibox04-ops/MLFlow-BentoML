@@ -1,0 +1,33 @@
+# Python cache/bytecode
+__pycache__/
+*.py[cod]
+
+# Virtual environments
+.venv/
+venv/
+venv_*/
+
+# Runtime logs and temp
+logs/
+*.log
+
+# Local generated data
+data/predicitions/
+
+# MLflow local tracking/artifacts
+mlflow/
+
+# Local evidence/report artifacts
+docs/E3_Evidence_*/
+docs/E3_Experimental_Report_*.docx
+docs/E3_Experimental_Report_*.txt
+docs/generate_e3_evidence_pack.py
+docs/generate_e3_word_report.py
+
+# Local DBs
+*.db
+
+# OS/editor noise
+.DS_Store
+.vscode/
+.idea/

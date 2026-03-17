@@ -1,0 +1,86 @@
+{
+  "solar_park": {
+    "system_key": "GSY8B",
+    "name": "Kaufland-FIL-RO-3370-Valea Cascadelor-AD-Simtel",
+    "location": {
+      "street": "Valea Cascadelor, no 3",
+      "town": "061511 Bucharest",
+      "country": "Romania",
+      "latitude": 44.430876,
+      "longitude": 26.004572,
+      "elevation_m": 91,
+      "timezone": "Europe/Bucharest"
+    },
+    "technical_specifications": {
+      "nominal_dc_output_kwp": 270.0,
+      "module_area_m2": 1312,
+      "system_start_up": "21/6/2021",
+      "tracking_system": "Without tracking system"
+    },
+    "subsystems": [
+      {
+        "designation": "Energy production for Kaufland store 1",
+        "power_kwp": 112.50,
+        "area_m2": 547,
+        "inverter": "1 x ABB PVS-100-TL",
+        "module": "300 x LONGI Solar LR4-60HPH-375M",
+        "number_of_modules": 300,
+        "tilt_degrees": 10,
+        "orientation_degrees": 210,
+        "type_of_installation": "Roof top installation, small distance (<10cm)",
+        "allocation_of_inputs": "1/1/1/1/1",
+        "series_connected": "20/20/20/20/20",
+        "parallel_connected": "2/2/2/3/3",
+        "inverter_id": "Id161953.1"
+      },
+      {
+        "designation": "Energy production for Kaufland store 2", 
+        "power_kwp": 105.00,
+        "area_m2": 510,
+        "inverter": "1 x ABB PVS-100-TL",
+        "module": "280 x LONGI Solar LR4-60HPH-375M",
+        "number_of_modules": 280,
+        "tilt_degrees": 10,
+        "orientation_degrees": 210,
+        "type_of_installation": "Roof top installation, small distance (<10cm)",
+        "allocation_of_inputs": "1/1/1/1/1",
+        "series_connected": "20/20/20/20/20/20",
+        "parallel_connected": "2/2/2/2/3/3",
+        "inverter_id": "Id161953.2"
+      },
+      {
+        "designation": "Energy production for Kaufland store 3",
+        "power_kwp": 52.50,
+        "area_m2": 255,
+        "inverter": "1 x ABB PVS-50-TL", 
+        "module": "140 x LONGI Solar LR4-60HPH-375M",
+        "number_of_modules": 140,
+        "tilt_degrees": 10,
+        "orientation_degrees": 210,
+        "type_of_installation": "Roof top installation, small distance (<10cm)",
+        "allocation_of_inputs": "1/1/1",
+        "series_connected": "20/20/20",
+        "parallel_connected": "3/2/2",
+        "inverter_id": "Id161953.3"
+      }
+    ],
+    "measurement_equipment": {
+      "irradiance_sensor": {
+        "id": "314147",
+        "type": "Si-I-420-T",
+        "measurement": "POA_irradiance",
+        "unit": "W/m²"
+      },
+      "temperature_sensor": {
+        "id": "314146",
+        "type": "PT100 compact BM", 
+        "measurement": "ambient_temperature",
+        "unit": "°C"
+      },
+      "grid_meter": {
+        "id": "314143",
+        "measurements": ["M_AC_PF_COSPHI", "M_AC_Q_var", "M_AC_S_VA", "M_AC_U_V", "M_AC_F_Hz"]
+      }
+    }
+  }
+}
